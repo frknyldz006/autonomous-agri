@@ -1,0 +1,32 @@
+﻿grup,kalem,adet,prototip_min_usd,prototip_max_usd,seri_min_usd,seri_max_usd,not
+Gövde,Şasi gövde kaynak ve işleme,1,4000,7000,1500,2500,S355 kutu profil; seri üretimde fikstür
+Gövde,Tahrik motoru + 36:1 planet redüktör (5 kW 48 V),4,6000,10000,2000,3500,PMSM/BLDC; forklift sınıfı parça
+Gövde,Motor sürücüsü (48 V CAN STO girişli),4,2000,4000,800,1500,Curtis/Sevcon/Kelly sınıfı
+Gövde,Batarya LFP 5.12 kWh değiştirilebilir paket + BMS,6,6000,9000,3500,5000,P1 3 paket ile başlar (fiyatın yarısı)
+Gövde,Araç üstü şarj cihazı 3.3 kW,1,800,1500,400,700,Harici 10 kW DC opsiyon ayrı
+Gövde,PDU: sigortalar kontaktörler ön şarj akım ölçümü DC/DC,1,1200,2500,500,900,
+Gövde,Tekerlek lastik jant pivot dingil iz ayarı,1,2000,4000,1000,1800,P1 süspansiyonsuz
+Gövde,Yay uygulamalı park frenleri,4,600,1200,250,500,
+Gövde,MA-1 arka askı + 2 lineer aktüatör + hızlı bağlama,1,2500,5000,1200,2000,Kat. 1
+Gövde,MA-1 göbek altı kaldırma (2 aktüatör),1,800,1600,350,700,
+Gövde,MA-1 üst platform + kilitler,1,500,1000,250,450,
+Gövde,MA-1 konnektörler ve port ağ geçitleri (3 port),1,600,1200,250,500,
+Gövde,RTK-GNSS çift anten + baz istasyonu,1,1000,5000,400,1200,u-blox F9P ucuz / Septentrio pahalı
+Gövde,IMU,1,150,1500,80,400,
+Gövde,3B LiDAR,1,1000,8000,500,2500,Livox Mid-360 ↔ Ouster OS1
+Gövde,Kameralar (4),1,600,2000,250,800,
+Gövde,Temas tamponları + ultrasonik,1,800,1500,300,600,
+Gövde,Güvenlik lazer tarayıcısı (P2),1,0,3000,0,1200,P1'de yok
+Gövde,Ana bilgisayar Jetson Orin NX/AGX,1,1500,3000,700,1200,
+Gövde,Araç kontrol MCU kartı,1,200,500,60,150,
+Gövde,Güvenlik kontrolcüsü + E-stop butonları,1,1000,2000,400,700,
+Gövde,Kablosuz acil stop (sertifikalı),1,500,1500,200,500,
+Gövde,El kumandası,1,200,1500,80,500,
+Gövde,4G/LTE modem + UWB alıcı,1,400,900,150,350,
+Gövde,Işık siren LED şerit,1,200,400,80,150,
+Gövde,Kablolama IP67 kutular kaplamalar,1,2000,4000,800,1500,
+Modül,Kasa taşıma platformu,1,1150,2050,500,900,
+Modül,Biçme (döner tabla 1.5 m),1,2300,4700,1100,2000,
+Modül,Sıra arası çapa,1,2150,4800,1000,2000,
+Modül,Hassas ekim (4 sıra),1,3400,7300,1700,3500,
+Modül,İlaçlama (tank + bar),1,2500,5800,1200,2600,

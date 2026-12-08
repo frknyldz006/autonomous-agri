@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERDA P1 — Arazi 3D Modeli ve MA-1 Modülleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121518;
+  --panel:#181c20;
+  --panel-hi:#21272c;
+  --ink:#f1f3f2;
+  --mute:#9aa4ab;
+  --line:#2b3238;
+  --lime:#8ec922;
+  --acc:#ea580c;
+  --ok:#3f9c4e;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 365px;min-height:100vh}
+.stage{position:relative;min-height:68vh;background:#101418;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{
+  position:absolute;left:18px;top:16px;right:18px;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  pointer-events:none;
+}
+.title-card{
+  background:rgba(16,20,24,0.62);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.10);
+  padding:12px 16px;border-radius:12px;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--lime);margin-bottom:4px;
+}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+h1{font:700 clamp(24px,2.8vw,34px)/1.05 "Barlow Condensed",sans-serif;margin:0;letter-spacing:0.02em}
+.sub{color:rgba(241,243,242,0.72);font-size:13px;margin-top:4px}
+.env-bar{
+  display:flex;gap:6px;pointer-events:auto;
+  background:rgba(16,20,24,0.68);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.10);padding:5px;border-radius:10px;
+}
+.env-bar button{
+  min-height:34px;padding:0 12px;font-size:13px;border-radius:7px;
+  border:1px solid transparent;background:transparent;color:var(--mute);cursor:pointer;
+  transition:all .15s ease;
+}
+.env-bar button:hover{color:var(--ink);background:rgba(255,255,255,0.06)}
+.env-bar button.on{background:var(--lime);color:#0f140a;font-weight:700}
+
+#tip{
+  position:absolute;padding:6px 11px;border-radius:7px;
+  background:rgba(14,18,22,0.92);border:1px solid rgba(142,201,34,0.45);
+  color:#fff;font-size:13px;font-weight:500;pointer-events:none;display:none;white-space:nowrap;
+  box-shadow:0 6px 20px rgba(0,0,0,0.4);
+}
+.views{
+  position:absolute;left:18px;bottom:18px;right:18px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+  pointer-events:none;
+}
+.view-group{
+  display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto;
+  background:rgba(16,20,24,0.68);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.10);padding:5px;border-radius:10px;
+}
+button{
+  font:600 13.5px Barlow,sans-serif;min-height:36px;padding:0 12px;border-radius:7px;
+  border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;
+  transition:all .15s ease;
+}
+.view-group button:hover{background:rgba(255,255,255,0.08)}
+.view-group button.on{background:var(--ink);color:#111417}
+.view-group button.act-lime.on{background:var(--lime);color:#0f140a}
+.view-group button.act-acc.on{background:var(--acc);color:#fff}
+
+aside{
+  background:var(--panel);border-left:1px solid var(--line);
+  padding:20px 20px 28px;overflow:auto;max-height:100vh;
+}
+h2{
+  font:700 17px/1.1 "Barlow Condensed",sans-serif;letter-spacing:0.04em;text-transform:uppercase;
+  color:var(--mute);margin:20px 0 10px;
+}
+h2:first-child{margin-top:0}
+.tog{
+  display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;
+  padding:10px;margin-bottom:6px;border-radius:9px;
+  background:var(--panel-hi);border:1px solid var(--line);cursor:pointer;
+  transition:border-color .15s;
+}
+.tog:hover{border-color:#45505a}
+.tog input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--lime);cursor:pointer}
+.tog b{display:block;font-weight:600;font-size:14px;color:var(--ink)}
+.tog small{color:var(--mute);font-size:12.5px;display:block;margin-top:2px}
+
+.track-box{
+  background:var(--panel-hi);border:1px solid var(--line);border-radius:9px;padding:12px;
+}
+.track-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13.5px}
+.track-val{font-weight:700;color:var(--lime);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--lime);cursor:pointer}
+.track-presets{display:flex;gap:6px;margin-top:8px}
+.track-presets button{
+  flex:1;min-height:32px;font-size:12.5px;border:1px solid var(--line);background:var(--panel);
+}
+.track-presets button.on{background:var(--lime);color:#0f140a;border-color:var(--lime)}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{padding:6px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+
+.legend{display:flex;flex-wrap:wrap;gap:7px 12px;font-size:12.5px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.note{font-size:12.5px;color:var(--mute);margin-top:16px;line-height:1.5}
+
+@media(max-width:960px){
+  .app{grid-template-columns:1fr}
+  aside{border-left:0;border-top:1px solid var(--line);max-height:none}
+  .stage{min-height:72vh}
+}
+@media(max-width:600px){
+  .hud{flex-direction:column}
+  .hud .sub{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="VERDA P1 arazi tipi otonom tarım aracı 3D modeli"></canvas>
+
+    <div class="hud">
+      <div class="title-card">
+        <div class="badge"><i></i>VERDA P1 · ARAZİ KONSEPTİ v2.0</div>
+        <h1>Otonom Tarım Taşıyıcısı &amp; MA-1</h1>
+        <div class="sub">Sürükle: döndür · Tekerlek: yakınlaştır · Parça üzerine gel: mühendislik etiketi</div>
+      </div>
+      <div class="env-bar" role="group" aria-label="Sahne Ortamı">
+        <button data-env="field" class="on">Arazi (Tarla)</button>
+        <button data-env="night">Gece Görevi</button>
+        <button data-env="studio">Stüdyo</button>
+      </div>
+    </div>
+
+    <div id="tip"></div>
+
+    <div class="views">
+      <div class="view-group" role="group" aria-label="Kamera Açıları">
+        <button data-v="hero" class="on">Hero 3/4</button>
+        <button data-v="iso">İzometrik</button>
+        <button data-v="side">Yan</button>
+        <button data-v="front">Ön</button>
+        <button data-v="rear">Arka</button>
+        <button data-v="top">Üst</button>
+        <button data-v="under">Alt Şasi</button>
+      </div>
+      <div class="view-group">
+        <button id="drive" class="act-lime on" aria-pressed="true">Arazi Sürüşü</button>
+        <button id="explode" class="act-acc" aria-pressed="false">Patlatılmış</button>
+      </div>
+    </div>
+  </div>
+
+  <aside>
+    <h2>MA-1 İş Modülleri</h2>
+    <label class="tog">
+      <input type="checkbox" data-m="MOD01" checked>
+      <span><b>MOD01 Kasa Taşıma · D (Üst Platform)</b><small>1400×1100 fırçalanmış alüminyum, 4× hasat kasası, lime koruma barı</small></span>
+    </label>
+    <label class="tog">
+      <input type="checkbox" data-m="MOD02">
+      <span><b>MOD02 Biçme 1500 · B (Göbek Altı)</b><small>3×1,5 kW elektrikli bıçak motoru, 4 sarkaç teker, alçak profil şasi</small></span>
+    </label>
+    <label class="tog">
+      <input type="checkbox" data-m="MOD03">
+      <span><b>MOD03 Sıra Arası Çapa · R (Arka Askı)</b><small>ISO 730 Kat.1 3-nokta askı, ±100 mm yan kaydırma, 4 paralel ünite</small></span>
+    </label>
+
+    <h2>Teleskopik İz Genişliği</h2>
+    <div class="track-box">
+      <div class="track-head">
+        <span>Tekerlek İz Açıklığı</span>
+        <span class="track-val" id="trackVal">1.250 mm</span>
+      </div>
+      <input type="range" id="trackSlider" min="1250" max="1850" step="10" value="1250">
+      <div class="track-presets">
+        <button type="button" data-tr="1250" class="on">1.250 mm (Dar Sıra)</button>
+        <button type="button" data-tr="1850">1.850 mm (Geniş)</button>
+      </div>
+    </div>
+
+    <h2>Arazi &amp; Şasi Teknik Özeti</h2>
+    <table>
+      <tr><td>Toplam boy (tampon dahil)</td><td>2.600 mm</td></tr>
+      <tr><td>Dingil mesafesi</td><td>1.750 mm</td></tr>
+      <tr><td>İz genişliği (ayarlanabilir)</td><td>1.250 – 1.850 mm</td></tr>
+      <tr><td>Yerden net yükseklik</td><td>480 mm</td></tr>
+      <tr><td>Üst platform (D) kotu</td><td>1.050 mm</td></tr>
+      <tr><td>Sensör kemeri (LiDAR üstü)</td><td>1.480 mm</td></tr>
+      <tr><td>Tahrik sistemi</td><td>4×5 kW PMSM + 36:1</td></tr>
+      <tr><td>Süspansiyon</td><td>Çift salıncak + Coilover</td></tr>
+      <tr><td>Arazi lastiği (R-1 Çavuş)</td><td>26×12-12 (Ø660 mm)</td></tr>
+    </table>
+
+    <h2>Malzeme &amp; Görsel Kimlik</h2>
+    <div class="legend">
+      <span><i style="background:#24472d"></i>Mat Orman Yeşili Kaporta</span>
+      <span><i style="background:#2d3237"></i>RAL 7016 Antrasit Zırh</span>
+      <span><i style="background:#8ec922"></i>VERDA Lime Vurgu</span>
+      <span><i style="background:#ea580c"></i>MA-1 Kilit &amp; Kaliper</span>
+      <span><i style="background:#d8dde0"></i>Fırçalanmış Alüminyum</span>
+    </div>
+
+    <h2>SolidWorks / Fusion 360 CAD</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+      <a href="step/00_TOP_ASSY_tum_moduller.step" download style="flex:1;text-align:center;text-decoration:none;padding:8px 10px;border-radius:8px;background:var(--lime);color:#0f140a;font-weight:700;font-size:13px">Tam Montaj (.STEP)</a>
+      <a href="step/ana_tasiyici_iz1250.step" download style="flex:1;text-align:center;text-decoration:none;padding:8px 10px;border-radius:8px;background:var(--panel-hi);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:13px">Ana Taşıyıcı (.STEP)</a>
+    </div>
+
+    <p class="note">
+      Tüm ölçüler <code>02-ana-tasiyici/06-cad-ve-mekanik-paketleme.md</code> ile uyumludur.
+      Parametrik B-Rep kaynak kodu (<code>kaynak/model.py</code>) üzerinden <b>SolidWorks, Fusion 360 ve Onshape</b> uyumlu <code>.STEP</code> (AP214), <code>.STL</code> ve <code>.GLB</code> dosyaları üretilmiştir.
+    </p>
+  </aside>
+</div>
+
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import {
+  createMaterials,
+  buildCarrier,
+  buildMod01Crates,
+  buildMod02Mower,
+  buildMod03Cultivator,
+  buildOffroadTerrain,
+} from './verda-model.js';
+
+const cv = document.getElementById('c');
+const stage = document.getElementById('stage');
+const tip = document.getElementById('tip');
+
+// Renderer setup (ACES Filmic + Soft Shadows)
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 160);
+const controls = new OrbitControls(camera, cv);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.target.set(1.25, 0.68, 0);
+controls.minDistance = 1.4;
+controls.maxDistance = 14.0;
+controls.maxPolarAngle = Math.PI * 0.49;
+
+// ---------------------------------------------------------------------------
+// Procedural HDRI Environment Map (PMREMGenerator) for realistic reflections
+// ---------------------------------------------------------------------------
+const pmrem = new THREE.PMREMGenerator(renderer);
+function makeEnvTexture(mode) {
+  const envScene = new THREE.Scene();
+  const skyGeo = new THREE.SphereGeometry(20, 32, 16);
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 256;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 256);
+
+  if (mode === 'field') {
+    g.addColorStop(0.0, '#4a7cb5');
+    g.addColorStop(0.42, '#c8d6dc');
+    g.addColorStop(0.52, '#f5c27a');
+    g.addColorStop(0.58, '#5a4936');
+    g.addColorStop(1.0, '#2e241b');
+  } else if (mode === 'night') {
+    g.addColorStop(0.0, '#070c18');
+    g.addColorStop(0.48, '#16243d');
+    g.addColorStop(0.55, '#1e1b18');
+    g.addColorStop(1.0, '#090a0c');
+  } else {
+    g.addColorStop(0.0, '#2c333b');
+    g.addColorStop(0.5, '#1a1e23');
+    g.addColorStop(1.0, '#0e1114');
+  }
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 512, 256);
+
+  // Add bright sun or automotive studio softbox strips for crisp metallic edge highlights
+  if (mode === 'field') {
+    ctx.fillStyle = '#fff5dc';
+    ctx.beginPath(); ctx.arc(92, 108, 28, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,248,230,0.45)';
+    ctx.fillRect(0, 48, 512, 26);
+  } else if (mode === 'studio') {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(35, 18, 175, 48);
+    ctx.fillRect(275, 28, 195, 42);
+    ctx.fillStyle = '#cbe4ff';
+    ctx.fillRect(160, 96, 140, 26);
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  envScene.add(new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide })));
+  const rt = pmrem.fromScene(envScene, 0.04);
+  tex.dispose();
+  skyGeo.dispose();
+  return rt;
+}
+
+let currentEnvRT = null;
+
+// ---------------------------------------------------------------------------
+// Lighting Rig
+// ---------------------------------------------------------------------------
+const hemi = new THREE.HemisphereLight(0xdcebff, 0x5c4732, 0.9);
+scene.add(hemi);
+
+const sun = new THREE.DirectionalLight(0xfff0d4, 2.8);
+sun.position.set(-4.5, 5.8, 5.2);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0004;
+Object.assign(sun.shadow.camera, { left: -4.2, right: 4.2, top: 4.2, bottom: -4.2, near: 0.5, far: 24 });
+sun.target.position.set(1.3, 0.4, 0);
+scene.add(sun, sun.target);
+
+const rimLight = new THREE.DirectionalLight(0x9ec5ff, 0.9);
+rimLight.position.set(6.0, 3.2, -4.5);
+scene.add(rimLight);
+
+// Front LED Work Light Bar SpotLight (shines onto terrain in Night mode!)
+const workSpot = new THREE.SpotLight(0xeef7ff, 0, 14, Math.PI * 0.30, 0.55, 1.2);
+workSpot.position.set(0.32, 1.27, 0);
+workSpot.target.position.set(-4.2, 0.0, 0);
+workSpot.castShadow = true;
+workSpot.shadow.mapSize.set(1024, 1024);
+
+// ---------------------------------------------------------------------------
+// Build Robot, Modules, Field Terrain & Studio Floor
+// ---------------------------------------------------------------------------
+const mats = createMaterials();
+const robotRig = new THREE.Group(); // Allows subtle suspension breathing over terrain
+scene.add(robotRig);
+
+const carrier = buildCarrier(mats);
+robotRig.add(carrier.root);
+carrier.root.add(workSpot, workSpot.target);
+
+const mods = {
+  MOD01: buildMod01Crates(mats),
+  MOD02: buildMod02Mower(mats),
+  MOD03: buildMod03Cultivator(mats),
+};
+for (const m of Object.values(mods)) {
+  robotRig.add(m);
+}
+mods.MOD01.visible = true;
+mods.MOD02.visible = false;
+mods.MOD03.visible = false;
+
+// Field terrain
+const terrain = buildOffroadTerrain(mats);
+scene.add(terrain);
+
+// Studio floor + subtle grid (shown only in studio mode)
+const studioGroup = new THREE.Group();
+const studioFloor = new THREE.Mesh(
+  new THREE.CircleGeometry(18, 64),
+  new THREE.MeshStandardMaterial({ color: 0x1b2025, roughness: 0.55, metalness: 0.25 })
+);
+studioFloor.rotation.x = -Math.PI / 2;
+studioFloor.receiveShadow = true;
+const studioGrid = new THREE.GridHelper(14, 28, 0x3b454f, 0x262d34);
+studioGrid.position.set(1.3, 0.002, 0);
+studioGroup.add(studioFloor, studioGrid);
+studioGroup.visible = false;
+scene.add(studioGroup);
+
+// Sky Dome for atmospheric outdoor backdrop
+const skyDome = new THREE.Mesh(
+  new THREE.SphereGeometry(65, 32, 16),
+  new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false })
+);
+scene.add(skyDome);
+
+function updateSkyDome(mode) {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 256;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 256);
+  if (mode === 'field') {
+    g.addColorStop(0.0, '#2a5a96');
+    g.addColorStop(0.36, '#7ba4c7');
+    g.addColorStop(0.49, '#f0c98d');
+    g.addColorStop(0.54, '#c7a474');
+    g.addColorStop(1.0, '#463729');
+  } else if (mode === 'night') {
+    g.addColorStop(0.0, '#040812');
+    g.addColorStop(0.45, '#0e1b30');
+    g.addColorStop(0.54, '#18212b');
+    g.addColorStop(1.0, '#0a0b0d');
+  } else {
+    g.addColorStop(0.0, '#12161b');
+    g.addColorStop(0.5, '#1e242b');
+    g.addColorStop(1.0, '#111519');
+  }
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 256);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  if (skyDome.material.map) skyDome.material.map.dispose();
+  skyDome.material.map = t;
+  skyDome.material.needsUpdate = true;
+}
+
+let activeEnv = 'field';
+function setEnvironment(mode) {
+  activeEnv = mode;
+  document.querySelectorAll('[data-env]').forEach(b => b.classList.toggle('on', b.dataset.env === mode));
+
+  if (currentEnvRT) currentEnvRT.dispose();
+  currentEnvRT = makeEnvTexture(mode);
+  scene.environment = currentEnvRT.texture;
+  updateSkyDome(mode);
+
+  const isField = mode === 'field';
+  const isNight = mode === 'night';
+  const isStudio = mode === 'studio';
+
+  terrain.visible = isField || isNight;
+  studioGroup.visible = isStudio;
+
+  if (isField) {
+    scene.fog = new THREE.FogExp2(0xcfb898, 0.032);
+    hemi.color.setHex(0xdcebff); hemi.groundColor.setHex(0x634d36); hemi.intensity = 0.95;
+    sun.color.setHex(0xffe9c2); sun.intensity = 2.9; sun.position.set(-4.8, 4.5, 5.2);
+    rimLight.color.setHex(0x9ec5ff); rimLight.intensity = 0.85;
+    workSpot.intensity = 1.5;
+    mats.ledBar.emissiveIntensity = 1.5;
+    mats.drlLight.emissiveIntensity = 2.0;
+    renderer.toneMappingExposure = 1.12;
+  } else if (isNight) {
+    scene.fog = new THREE.FogExp2(0x0b121e, 0.055);
+    hemi.color.setHex(0x284066); hemi.groundColor.setHex(0x101318); hemi.intensity = 0.55;
+    sun.color.setHex(0x6d93cc); sun.intensity = 0.75; sun.position.set(4.0, 5.5, -4.0);
+    rimLight.color.setHex(0x4b74b0); rimLight.intensity = 0.6;
+    workSpot.intensity = 26.0;
+    mats.ledBar.emissiveIntensity = 4.2;
+    mats.drlLight.emissiveIntensity = 4.0;
+    renderer.toneMappingExposure = 1.25;
+  } else {
+    scene.fog = new THREE.FogExp2(0x181d22, 0.045);
+    hemi.color.setHex(0xffffff); hemi.groundColor.setHex(0x282e35); hemi.intensity = 1.1;
+    sun.color.setHex(0xffffff); sun.intensity = 2.4; sun.position.set(-3.5, 6.2, 4.5);
+    rimLight.color.setHex(0x88c0ff); rimLight.intensity = 1.3;
+    workSpot.intensity = 0;
+    mats.ledBar.emissiveIntensity = 1.3;
+    mats.drlLight.emissiveIntensity = 2.2;
+    renderer.toneMappingExposure = 1.08;
+  }
+}
+document.querySelectorAll('[data-env]').forEach(b => b.addEventListener('click', () => setEnvironment(b.dataset.env)));
+
+// ---------------------------------------------------------------------------
+// Interactive Controls (Modules, Track Width, Explode, Drive Sim, Cameras)
+// ---------------------------------------------------------------------------
+document.querySelectorAll('[data-m]').forEach(cb => {
+  cb.addEventListener('change', () => {
+    mods[cb.dataset.m].visible = cb.checked;
+  });
+});
+
+let trackTarget = 1.25;
+let trackCurrent = 1.25;
+const trackSlider = document.getElementById('trackSlider');
+const trackVal = document.getElementById('trackVal');
+
+function setTrackUI(mm) {
+  trackTarget = mm / 1000;
+  trackSlider.value = mm;
+  trackVal.textContent = `${mm.toLocaleString('tr-TR')} mm`;
+  document.querySelectorAll('[data-tr]').forEach(b => b.classList.toggle('on', Number(b.dataset.tr) === mm));
+}
+trackSlider.addEventListener('input', () => setTrackUI(Number(trackSlider.value)));
+document.querySelectorAll('[data-tr]').forEach(b => b.addEventListener('click', () => setTrackUI(Number(b.dataset.tr))));
+
+let exT = 0, ex = 0;
+const explodeBtn = document.getElementById('explode');
+explodeBtn.addEventListener('click', () => {
+  exT = exT ? 0 : 1;
+  explodeBtn.classList.toggle('on', !!exT);
+  explodeBtn.setAttribute('aria-pressed', exT ? 'true' : 'false');
+});
+
+let driving = true;
+const driveBtn = document.getElementById('drive');
+driveBtn.addEventListener('click', () => {
+  driving = !driving;
+  driveBtn.classList.toggle('on', driving);
+  driveBtn.setAttribute('aria-pressed', driving ? 'true' : 'false');
+});
+
+// Camera Presets (generous framing for full-vehicle + modules showcase)
+const VIEWS = {
+  hero:  [[-2.90, 1.88, 4.10], [1.32, 0.72, 0.0]],
+  iso:   [[-2.95, 2.75, 4.10], [1.35, 0.65, 0.0]],
+  side:  [[1.45, 1.05, 6.10],  [1.45, 0.72, 0.0]],
+  front: [[-4.35, 1.08, 0.0],  [1.20, 0.74, 0.0]],
+  rear:  [[6.60, 1.55, -2.40], [1.55, 0.68, 0.0]],
+  top:   [[1.36, 6.60, 0.01],  [1.35, 0.20, 0.0]],
+  under: [[-1.40, 0.48, 2.80], [1.15, 0.46, 0.0]],
+};
+let fly = null;
+function setView(v) {
+  const [p, t] = VIEWS[v];
+  fly = {
+    p0: camera.position.clone(),
+    t0: controls.target.clone(),
+    p1: new THREE.Vector3(...p),
+    t1: new THREE.Vector3(...t),
+    s: performance.now(),
+  };
+  document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+}
+document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+camera.position.set(...VIEWS.hero[0]);
+
+// Resize
+function onResize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(onResize).observe(stage);
+onResize();
+
+// Hover Engineering Part Tooltip
+const ray = new THREE.Raycaster();
+const mp = new THREE.Vector2();
+cv.addEventListener('pointermove', (e) => {
+  const b = cv.getBoundingClientRect();
+  mp.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1);
+  ray.setFromCamera(mp, camera);
+  const hits = ray.intersectObject(robotRig, true);
+  if (hits.length) {
+    let o = hits[0].object;
+    while (o && (!o.name || o.name === 'Ana_Tasiyici_VERDA_P1')) o = o.parent;
+    const label = (o?.name || '').replace(/_/g, ' ');
+    if (label) {
+      tip.textContent = label;
+      tip.style.display = 'block';
+      tip.style.left = `${Math.min(e.clientX - b.left + 14, b.width - 210)}px`;
+      tip.style.top = `${e.clientY - b.top + 14}px`;
+      return;
+    }
+  }
+  tip.style.display = 'none';
+});
+cv.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+
+// Initialize default off-road field environment
+setEnvironment('field');
+
+// Expose debug helpers for screenshot/testing
+window.__setView = setView;
+window.__setEnv = setEnvironment;
+window.__setTrack = setTrackUI;
+window.__setMods = (m1, m2, m3) => {
+  mods.MOD01.visible = m1; mods.MOD02.visible = m2; mods.MOD03.visible = m3;
+  document.querySelector('[data-m="MOD01"]').checked = m1;
+  document.querySelector('[data-m="MOD02"]').checked = m2;
+  document.querySelector('[data-m="MOD03"]').checked = m3;
+};
+
+// ---------------------------------------------------------------------------
+// Animation Loop
+// ---------------------------------------------------------------------------
+let lastT = performance.now();
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min((now - lastT) / 1000, 0.05);
+  lastT = now;
+
+  // Smooth camera transition
+  if (fly) {
+    const a = Math.min(1, (now - fly.s) / 650);
+    const e = a < 0.5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2;
+    camera.position.lerpVectors(fly.p0, fly.p1, e);
+    controls.target.lerpVectors(fly.t0, fly.t1, e);
+    if (a >= 1) fly = null;
+  }
+
+  // Smooth telescopic track width adjustment
+  trackCurrent += (trackTarget - trackCurrent) * 0.12;
+  carrier.setTrackWidth(trackCurrent);
+
+  // Smooth exploded view offsets
+  ex += (exT - ex) * 0.10;
+  mods.MOD01.position.set(0, 0.52 * ex, 0);
+  mods.MOD02.position.set(0, -0.02 * ex, 0.95 * ex);
+  mods.MOD03.position.set(0.68 * ex, 0, 0);
+
+  // Live off-road simulation
+  carrier.lidarSpinner.rotation.y += dt * 11.0;
+  mats.beaconAmber.emissiveIntensity = 1.0 + Math.max(0, Math.sin(now * 0.008)) * (activeEnv === 'night' ? 3.5 : 1.5);
+
+  if (driving) {
+    // Rotate tires forward (robot faces -X, so rolling forward is positive Z rotation)
+    for (const wa of carrier.wheelAssemblies) {
+      wa.wheel.userData.spinGroup.rotation.z += dt * 2.2;
+    }
+    // Subtle terrain suspension breathing
+    const tSec = now * 0.001;
+    robotRig.position.y = Math.sin(tSec * 2.6) * 0.006;
+    robotRig.rotation.z = Math.sin(tSec * 1.9) * 0.008;
+    robotRig.rotation.x = Math.cos(tSec * 2.3) * 0.006;
+  } else {
+    robotRig.position.y *= 0.9;
+    robotRig.rotation.z *= 0.9;
+    robotRig.rotation.x *= 0.9;
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

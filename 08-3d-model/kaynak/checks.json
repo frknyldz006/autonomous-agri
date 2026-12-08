@@ -1,0 +1,88 @@
+{
+ "base_1250_bbox": [
+  0,
+  2635,
+  -778,
+  778,
+  -1,
+  1480
+ ],
+ "mower_1250": {
+  "cut30": [],
+  "cut120": [
+   [
+    "MOD02_Deck_Shell",
+    "MA1_B_Actuator_1000",
+    23091
+   ],
+   [
+    "MOD02_Deck_Shell",
+    "MA1_B_Actuator_1600",
+    23091
+   ]
+  ],
+  "first_hit_stroke": 20,
+  "first_hit": [
+   [
+    "MOD02_Deck_Shell",
+    "MA1_B_Actuator_1000_Rod",
+    4241
+   ],
+   [
+    "MOD02_Deck_Shell",
+    "MA1_B_Actuator_1600_Rod",
+    4241
+   ]
+  ],
+  "max_free_stroke": 0
+ },
+ "crate_1250": [],
+ "cultivator_1250": [],
+ "cultivator_shift_1250": [
+  [],
+  []
+ ],
+ "base_1850_bbox": [
+  0,
+  2635,
+  -1078,
+  1078,
+  -1,
+  1480
+ ],
+ "mower_1850": {
+  "cut30": [],
+  "cut120": [
+   [
+    "MOD02_Deck_Shell",
+    "MA1_B_Actuator_1000",
+    23091
+   ],
+   [
+    "MOD02_Deck_Shell",
+    "MA1_B_Actuator_1600",
+    23091
+   ]
+  ],
+  "first_hit_stroke": 20,
+  "first_hit": [
+   [
+    "MOD02_Deck_Shell",
+    "MA1_B_Actuator_1000_Rod",
+    4241
+   ],
+   [
+    "MOD02_Deck_Shell",
+    "MA1_B_Actuator_1600_Rod",
+    4241
+   ]
+  ],
+  "max_free_stroke": 0
+ },
+ "crate_1850": [],
+ "cultivator_1850": [],
+ "cultivator_shift_1850": [
+  [],
+  []
+ ]
+}

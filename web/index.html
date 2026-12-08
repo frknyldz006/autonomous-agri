@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERDA X1 | Otonom Modüler Tarım Platformu</title>
+  <meta name="description" content="VERDA X1 — Bir gövde, çok iş. Açık MA-1 arayüzüyle kasa taşıma, biçme ve sıra arası çapa yapan elektrikli otonom tarım platformu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Floating Navigation -->
+  <header class="nav" id="navbar">
+    <div class="nav__pill">
+      <a href="#hero" class="nav__brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand-name">VERDA</span>
+        <span class="brand-code">X1</span>
+      </a>
+      <nav class="nav__links">
+        <a href="#why">Avantajlar</a>
+        <a href="#modules">Modüller</a>
+        <a href="#snap">Tak &amp; Çıkar</a>
+        <a href="#remote">Mobil Uygulama</a>
+        <a href="#roi">Tasarruf</a>
+      </nav>
+      <div class="nav__right">
+        <a href="#model-3d" class="nav__ghost-link">3D / CAD</a>
+        <a href="#pilot" class="btn btn--white btn--sm">Pilot Başvuru</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION (Stepped Bottom Cutout + Floating Product) -->
+  <section class="hero" id="hero">
+    <div class="hero__backdrop">
+      <img src="assets/verda-hero-bg.jpg" alt="Güneşli yeşil tarım arazisi" class="hero__bg-img" id="heroBgImg" />
+      <div class="hero__bg-wash"></div>
+    </div>
+
+    <div class="hero__inner container">
+      <div class="hero__tag reveal">
+        <span class="tag-dot"></span>
+        MA-1 AÇIK MODÜLER PLATFORM · v0.1 MÜHENDİSLİK TASARIMI
+      </div>
+      <h1 class="hero__title reveal">
+        OTONOM TARIMIN<br />
+        MODÜLER GELECEĞİ
+      </h1>
+      <p class="hero__subtitle reveal">
+        Tek elektrikli gövde, üç standart bağlantı noktası. Kasa taşıma, bahçe biçme ve
+        sıra arası hassas çapa — tek bir akıllı platformda.
+      </p>
+
+      <!-- Floating Product Cutout Stage -->
+      <div class="hero__product-wrap" id="heroProductWrap">
+        <img src="assets/verda-cutout.png?v=2" alt="VERDA X1 Otonom Elektrikli Tarım Platformu" class="hero__product-img" id="heroProductImg" />
+      </div>
+
+      <div class="hero__cta-bar reveal">
+        <a href="#pilot" class="btn btn--lime btn--lg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Pilot Demo Talep Et
+        </a>
+        <a href="#roi" class="btn btn--dark-outline btn--lg">Tasarruf Hesapla</a>
+      </div>
+    </div>
+
+    <!-- Stepped Pixel Cutout Divider (Signature Reference Shape) -->
+    <div class="hero__stepped-cut" aria-hidden="true">
+      <div class="step-left"></div>
+      <div class="step-mid-left"></div>
+      <div class="step-center"></div>
+      <div class="step-mid-right"></div>
+      <div class="step-right"></div>
+    </div>
+  </section>
+
+  <!-- 2. EDITORIAL STATEMENT ON CLEAN WHITE -->
+  <section class="statement-section">
+    <div class="container">
+      <div class="statement-kpis">
+        <div class="skpi">
+          <strong>4×5 kW</strong>
+          <span>Elektrikli 4WD Tahrik</span>
+        </div>
+        <div class="skpi">
+          <strong>48 V LFP</strong>
+          <span>Kızaklı Değişebilir Batarya</span>
+        </div>
+        <div class="skpi">
+          <strong>±2 cm</strong>
+          <span>RTK-GNSS + LiDAR</span>
+        </div>
+        <div class="skpi">
+          <strong>35–50K $</strong>
+          <span>Hedef Fiyat Bandı</span>
+        </div>
+      </div>
+
+      <h2 class="statement-text reveal">
+        Hasat taşımadan sıra arası çapaya,<br />
+        <strong>VERDA X1</strong> modern tarım işletmeleri için
+        <mark class="lime-mark">daha akıllı, daha hızlı ve daha güvenli</mark>
+        otonom çözümler sunar.
+      </h2>
+    </div>
+  </section>
+
+  <!-- 3. WHY FARMERS CHOOSE VERDA X1 -->
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section-row-head reveal">
+        <h2 class="display-title">NEDEN ÜRETİCİLER<br />VERDA X1 SEÇİYOR?</h2>
+        <a href="#pilot" class="btn btn--dark">Mühendislerle Görüş</a>
+      </div>
+
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <div class="why-card__num mono">01 · EKONOMİ</div>
+          <p class="why-card__lead">
+            Mevcut 200.000&nbsp;€'luk tek amaçlı robotlara kıyasla operasyon maliyetinde
+            <mark class="lime-mark">%60'a varan tasarruf</mark> sağlayın.
+          </p>
+          <p class="why-card__sub">
+            Gövde + 1 modül 35–50 bin&nbsp;$ hedef fiyat. IPARD III (%50–75 hibe) ile 1,3 yılda geri ödeme potansiyeli.
+          </p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="why-card__num mono">02 · MODÜLERLİK</div>
+          <p class="why-card__lead">
+            Açık <strong>MA-1</strong> arayüzüyle modülleri
+            <mark class="lime-mark">30 saniyede değiştirin</mark> ve aracınızı yıl boyu çalıştırın.
+          </p>
+          <p class="why-card__sub">
+            Arka ISO 730 Kat. 1 askı sayesinde mevcut traktör ekipmanlarınız da gövdeye doğrudan bağlanır.
+          </p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="why-card__num mono">03 · GÜVENLİK</div>
+          <p class="why-card__lead">
+            Yapay zekâdan bağımsız güvenlik zinciriyle
+            <mark class="lime-mark">&lt; 1 metrede kesin duruş</mark> garantisi.
+          </p>
+          <p class="why-card__sub">
+            AB 2023/1230 Makine Yönetmeliği'ne ilk günden uyumlu çift kanallı güvenlik PLC, tampon ve kablosuz E-stop.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CUSTOM MODULES FOR YOUR FIELD (Tall Visual Cards Carousel) -->
+  <section class="section section--soft" id="modules">
+    <div class="container">
+      <div class="section-center-head reveal">
+        <span class="kicker">DALGA 1 · MA-1 MODÜL EKOSİSTEMİ</span>
+        <h2 class="display-title">TARLANIZA ÖZEL<br />MODÜL ÇÖZÜMLERİ</h2>
+      </div>
+
+      <div class="cards-rail reveal" id="modulesRail">
+        <article class="visual-card is-selected" data-module="harvest">
+          <img src="assets/module-harvest.jpg" alt="Kasa ve hasat taşıma modülü" />
+          <div class="visual-card__shade"></div>
+          <div class="visual-card__body">
+            <span class="pill-lime">PORT D · HASAT</span>
+            <h3>KASA &amp; HASAT TAŞIMA PLATFORMU</h3>
+            <p>UWB takip modu, 500 kg tartılı güverte, tek tuşla toplama noktasına gidiş.</p>
+          </div>
+        </article>
+
+        <article class="visual-card" data-module="mower">
+          <img src="assets/module-mower.jpg" alt="Göbek altı elektrikli biçme modülü" />
+          <div class="visual-card__shade"></div>
+          <div class="visual-card__body">
+            <span class="pill-lime">PORT B · BİÇME</span>
+            <h3>GÖBEK ALTI ELEKTRİKLİ BİÇME</h3>
+            <p>1.500 mm 3 bıçaklı BLDC tabla, 3–12 cm elektrikli yükseklik, ≤ 3 sn fren.</p>
+          </div>
+        </article>
+
+        <article class="visual-card" data-module="weeder">
+          <img src="assets/module-weeder.jpg" alt="Sıra arası hassas çapa modülü" />
+          <div class="visual-card__shade"></div>
+          <div class="visual-card__body">
+            <span class="pill-lime">PORT R · ORGANİK</span>
+            <h3>SIRA ARASI HASSAS ÇAPA</h3>
+            <p>Kamera destekli ±2 cm yan kaydırma ile bitkiye dokunmadan ot temizliği.</p>
+          </div>
+        </article>
+
+        <article class="visual-card" data-module="open">
+          <img src="assets/studio-architecture.jpg" alt="MA-1 açık modül arayüzü ve batarya" />
+          <div class="visual-card__shade"></div>
+          <div class="visual-card__body">
+            <span class="pill-lime">MA-1 · AÇIK SDK</span>
+            <h3>EKİM, İLAÇLAMA &amp; 3. TARAF MODÜLLER</h3>
+            <p>48 V (12 kW) güç, CAN/ISOBUS veri hattı ve açık kontrol kartı SDK'sı.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Progress + Controls Bar (Matching Reference) -->
+      <div class="rail-controls reveal">
+        <span class="mono" id="railCounter">01 / 04</span>
+        <div class="rail-progress">
+          <div class="rail-progress__fill" id="railProgressFill" style="width: 25%;"></div>
+        </div>
+        <div class="rail-arrows">
+          <button type="button" class="circle-btn" id="railPrev" aria-label="Önceki modül">←</button>
+          <button type="button" class="circle-btn circle-btn--dark" id="railNext" aria-label="Sonraki modül">→</button>
+        </div>
+      </div>
+
+      <!-- Live Selected Module Detail Strip -->
+      <div class="module-detail-strip reveal" id="moduleDetailStrip">
+        <div class="mds-item">
+          <span class="mono">ÇALIŞMA MODU</span>
+          <strong id="mdsMode">Takip Et (UWB) + Kayıtlı Rota</strong>
+        </div>
+        <div class="mds-item">
+          <span class="mono">GÜÇ TÜKETİMİ</span>
+          <strong id="mdsPower">&lt; 0,1 kW (Sadece tartı &amp; MCU)</strong>
+        </div>
+        <div class="mds-item">
+          <span class="mono">ÇALIŞMA SÜRESİ</span>
+          <strong id="mdsRuntime">~12 saat (25 kWh)</strong>
+        </div>
+        <div class="mds-item">
+          <span class="mono">TAHMİNİ MODÜL FİYATI</span>
+          <strong class="text-forest" id="mdsPrice">2.500 – 4.000 $</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.5. PLUG & PLAY MODULAR SNAP-ON SECTION -->
+  <section class="section snap-section" id="snap">
+    <div class="container">
+      <div class="section-row-head reveal">
+        <div>
+          <span class="kicker">MA-1 TAK &amp; ÇIKAR MİMARİSİ</span>
+          <h2 class="display-title">30 SANİYEDE MODÜL DEĞİŞTİR.<br />TEK GÖVDEYLE HER İŞE GEÇ.</h2>
+        </div>
+        <div class="snap-toggle-group">
+          <button type="button" class="snap-state-btn is-active" data-snap-state="exploded">Ayrık Görünüm (Tak-Çıkar)</button>
+          <button type="button" class="snap-state-btn" data-snap-state="locked">Kilitli &amp; Hazır</button>
+        </div>
+      </div>
+
+      <div class="snap-grid">
+        <!-- Left: Interactive Animated Plug & Play Assembly Stage -->
+        <div class="snap-stage reveal" id="snapStage">
+          <div class="snap-canvas">
+            <!-- Animated Floating Module: PORT D (Top Deck) -->
+            <button type="button" class="snap-mod snap-mod--d is-active" data-port="D">
+              <img src="assets/module-harvest.jpg" alt="Kasa Taşıma Modülü" />
+              <div>
+                <span class="mono">PORT D · ÜST</span>
+                <strong>Kasa Taşıma (500 kg)</strong>
+              </div>
+            </button>
+
+            <!-- Animated Floating Module: PORT B (Under-Belly) -->
+            <button type="button" class="snap-mod snap-mod--b" data-port="B">
+              <img src="assets/module-mower.jpg" alt="Göbek Altı Biçme Modülü" />
+              <div>
+                <span class="mono">PORT B · GÖBEK ALTI</span>
+                <strong>Biçme Tablası (1.500 mm)</strong>
+              </div>
+            </button>
+
+            <!-- Animated Floating Module: PORT R (Rear Hitch) -->
+            <button type="button" class="snap-mod snap-mod--r" data-port="R">
+              <img src="assets/module-weeder.jpg" alt="Sıra Arası Çapa Modülü" />
+              <div>
+                <span class="mono">PORT R · ISO 730 KAT. 1</span>
+                <strong>Hassas Çapa (±2 cm)</strong>
+              </div>
+            </button>
+
+            <!-- Alignment Guide Lines -->
+            <div class="snap-axis snap-axis--d" aria-hidden="true"></div>
+            <div class="snap-axis snap-axis--b" aria-hidden="true"></div>
+            <div class="snap-axis snap-axis--r" aria-hidden="true"></div>
+
+            <!-- Centerpiece: Transparent VERDA X1 -->
+            <img src="assets/verda-cutout.png?v=2" alt="VERDA X1 Ana Taşıyıcı Gövde" class="snap-robot" />
+          </div>
+
+          <div class="snap-status-bar" id="snapStatusBar">
+            <span class="snap-status-pill" id="snapStateBadge">AÇIK · MODÜL DEĞİŞİM KONUMU</span>
+            <span class="mono" id="snapHandshake">PORT D · 4× TWIST-LOCK → 24V G0 → CAN KİMLİK → 48V G1 (3 kW) HAZIR</span>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Port Cards + Handshake Sequence -->
+        <div class="snap-panel reveal">
+          <div class="port-cards">
+            <article class="port-card is-active" data-port="D">
+              <div class="port-card__head">
+                <span class="port-badge">PORT D</span>
+                <span class="mono">500 kg · G1 (3 kW)</span>
+              </div>
+              <h4>Üst Platform — Çeyrek Dönüş Kilit</h4>
+              <p>Kasa taşıma güvertesi veya ilaçlama tankı 4 köşedeki twist-lock kilitlere oturur; tek konnektörle tartı ve veri bağlanır.</p>
+            </article>
+
+            <article class="port-card" data-port="B">
+              <div class="port-card__head">
+                <span class="port-badge">PORT B</span>
+                <span class="mono">250 kg · G2 (12 kW)</span>
+              </div>
+              <h4>Göbek Altı — 4 Nokta Pimli Ray</h4>
+              <p>Biçme tablası yerdeyken araç üzerine sürülür, pimler kilitlenir. 2 lineer aktüatör 0–30 cm elektrikli kaldırma sağlar.</p>
+            </article>
+
+            <article class="port-card" data-port="R">
+              <div class="port-card__head">
+                <span class="port-badge">PORT R</span>
+                <span class="mono">600 kg · ISO 730 Kat. 1</span>
+              </div>
+              <h4>Arka Üç Nokta Askı — Hızlı A-Çerçeve</h4>
+              <p>Çapa, ekim ve mevcut standart traktör ekipmanları A-çerçeve kancayla otomatik kilitlenir; çift endüktif sensör kilidi doğrular.</p>
+            </article>
+          </div>
+
+          <div class="handshake-box">
+            <div class="handshake-box__title mono">MA-1 OTOMATİK TAK-ÇALIŞTIR SIRASI (≤ 2 SN)</div>
+            <div class="handshake-steps" id="handshakeSteps">
+              <div class="hs-step is-done"><span>1</span> Mekanik Kilit</div>
+              <div class="hs-step is-done"><span>2</span> 24V Kimlik</div>
+              <div class="hs-step is-done"><span>3</span> Güvenlik Döngüsü</div>
+              <div class="hs-step is-done"><span>4</span> 48V Güç Hazır</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. VIBRANT LIME-GREEN 3-STEP BAND (Signature Reference Section) -->
+  <section class="lime-band" id="steps">
+    <!-- Decorative Pixel Corners -->
+    <div class="pixel-corner pixel-corner--tr" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="pixel-corner pixel-corner--bl" aria-hidden="true">
+      <span></span><span></span>
+    </div>
+
+    <div class="container">
+      <div class="lime-band__head reveal">
+        <div>
+          <h2 class="display-title display-title--dark">ÜÇ ADIMDA ZAHMETSİZ<br />OTONOM TARIM</h2>
+          <p class="lime-band__sub">Karmaşık kurulum yok. Modülü kilitleyin, tarlayı seçin, VERDA X1 çalışsın.</p>
+        </div>
+        <a href="#pilot" class="btn btn--dark">İlk Görevi Planla</a>
+      </div>
+
+      <div class="lime-band__grid">
+        <div class="step-card-stack reveal">
+          <div class="step-tabs">
+            <button type="button" class="step-pill is-active" data-step="0">01 · Modülü Tak</button>
+            <button type="button" class="step-pill" data-step="1">02 · Rotayı Seç</button>
+            <button type="button" class="step-pill" data-step="2">03 · Otonom Çalış</button>
+          </div>
+
+          <div class="white-step-card" id="whiteStepCard">
+            <span class="white-step-card__num" id="stepNum">01</span>
+            <h3 id="stepTitle">MODÜLÜ TAK VE KİLİTLE</h3>
+            <p id="stepDesc">
+              İster üst platforma kasa güvertesi, ister göbek altına biçme tablası, ister arkaya Kat. 1 çapa takın.
+              MA-1 konnektörü takıldığı anda VERDA X1 modülü otomatik tanır ve güç bütçesini ayarlar.
+            </p>
+            <div class="step-meta mono" id="stepMeta">HANDSHAKE SÜRESİ: ≤ 2 SANİYE · OTOMATİK KİLİT SENSÖRÜ</div>
+          </div>
+        </div>
+
+        <div class="lime-band__visual reveal">
+          <div class="step-visual-frame">
+            <img src="assets/studio-architecture.jpg" alt="Adım 1: MA-1 Modül ve Batarya Montajı" class="step-visual-img is-active" data-step-img="0" />
+            <img src="assets/verda-mobile-control.jpg" alt="Adım 2: Mobil Uygulamadan Rota Seçimi" class="step-visual-img" data-step-img="1" />
+            <img src="assets/module-mower.jpg" alt="Adım 3: Otonom Tarla Görevi" class="step-visual-img" data-step-img="2" />
+            <span class="step-visual-badge mono" id="stepVisualBadge">01 · MA-1 KİLİT &amp; 48V BATARYA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. COMPREHENSIVE CAPABILITIES (Clean 4-Card Grid) -->
+  <section class="section" id="capabilities">
+    <div class="container">
+      <div class="section-center-head reveal">
+        <h2 class="display-title">KAPSAMLI PLATFORM<br />YETENEKLERİ</h2>
+      </div>
+
+      <div class="cap-grid">
+        <article class="cap-card reveal">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+          </div>
+          <h4>48 V LFP BATARYA</h4>
+          <p>6×5,12 kWh (veya 20 kg ikiz kaset) yandan kızaklı değişim. 6–10 saat çalışma, 75 V DC altı güvenli bakım.</p>
+        </article>
+
+        <article class="cap-card reveal">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+          </div>
+          <h4>±2 CM RTK + LiDAR</h4>
+          <p>Çift antenli RTK-GNSS yön kestirimi, RTK kesilince görsel/LiDAR odometri ve ROS 2 / Nav2 otonomi yığını.</p>
+        </article>
+
+        <article class="cap-card reveal">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h4>MA-1 AÇIK ARAYÜZ</h4>
+          <p>ISO 730 Kat. 1 arka askı, göbek altı B, üst platform D. Açık CAN protokolü ve 3. taraf üretici SDK'sı.</p>
+        </article>
+
+        <article class="cap-card reveal">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4>DETERMİNİSTİK GÜVENLİK</h4>
+          <p>AI'dan bağımsız çift kanal güvenlik rölesi, 4 köşede E-stop, basınçlı tampon ve fail-safe mekanik park freni.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6.5. VERDA OS MOBILE APP (AquaCrop-Inspired 3-Phone Showcase) -->
+  <section class="section verda-app-section" id="remote">
+    <div class="container">
+      <div class="section-center-head reveal">
+        <span class="kicker">VERDA OS · MOBİL UYGULAMA &amp; UZAKTAN KONTROL</span>
+        <h2 class="display-title">BÜTÜN TARLA VE KONTROL<br />TEK SADE UYGULAMADA</h2>
+        <p class="app-lead">
+          Karmaşık traktör ekranları yerine çiftçinin 5 dakikada öğreneceği ferah arayüz:
+          canlı enerji &amp; görev takibi, otonom verimlilik analizi ve uydu haritasından uzaktan yönetim.
+        </p>
+      </div>
+
+      <!-- 3 Staggered Warm-Cream & Olive Mobile Mockups (AquaCrop Style) -->
+      <div class="phones-showcase reveal">
+        <!-- PHONE 1: Home / Energy & Alerts -->
+        <div class="phone-frame phone-frame--side">
+          <div class="phone-screen phone-screen--cream">
+            <div class="ps-status"><span>9:41</span><span>5G · 86%</span></div>
+            <div class="ps-topbar">
+              <div class="ps-logo">
+                <span class="ps-leaf"></span>
+                <span>VERDA</span>
+              </div>
+              <div class="ps-actions">
+                <span class="ps-circle-icon">🔔</span>
+                <span class="ps-avatar">AY</span>
+              </div>
+            </div>
+
+            <div class="ps-card">
+              <div class="ps-card__head">
+                <span class="ps-muted">Günlük Enerji &amp; Alan</span>
+                <span>•••</span>
+              </div>
+              <div class="ps-big-row">
+                <strong class="ps-serif-num">18,4 <small>kWh</small></strong>
+                <span class="ps-saved">42 L mazot tasarrufu</span>
+              </div>
+              <div class="ps-bars" aria-hidden="true">
+                <span style="height:35%"></span><span style="height:52%"></span><span style="height:68%"></span>
+                <span style="height:44%"></span><span style="height:82%" class="is-peak"></span><span style="height:64%"></span>
+                <span style="height:74%"></span><span style="height:58%"></span><span style="height:48%"></span>
+                <span style="height:70%" class="is-olive"></span><span style="height:62%" class="is-olive"></span><span style="height:40%"></span>
+              </div>
+              <div class="ps-bar-times"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span></div>
+            </div>
+
+            <div class="ps-section-row">
+              <strong>Canlı Bildirimler</strong>
+              <span>Tümü →</span>
+            </div>
+
+            <div class="ps-alert-list">
+              <div class="ps-alert">
+                <span class="ps-alert-dot ps-alert-dot--olive"></span>
+                <div>
+                  <strong>Port B · Biçme Kilitli</strong>
+                  <p>1.500 mm tabla hazır, 6 cm yükseklik.</p>
+                </div>
+                <span class="ps-time">11:42</span>
+              </div>
+              <div class="ps-alert">
+                <span class="ps-alert-dot ps-alert-dot--amber"></span>
+                <div>
+                  <strong>RTK-GNSS Sabit (±1,8 cm)</strong>
+                  <p>Parsel 01 şerit takibi aktif.</p>
+                </div>
+                <span class="ps-time">11:15</span>
+              </div>
+              <div class="ps-alert">
+                <span class="ps-alert-dot ps-alert-dot--olive"></span>
+                <div>
+                  <strong>Kasa Doldu (485 kg)</strong>
+                  <p>Toplama noktasına dönüş başladı.</p>
+                </div>
+                <span class="ps-time">10:38</span>
+              </div>
+            </div>
+
+            <div class="ps-tabbar">
+              <span class="is-active">Ana Sayfa</span>
+              <span>Tarlalar</span>
+              <span>Kumanda</span>
+              <span>Rapor</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHONE 2 (CENTER ELEVATED): Farm Insights & Live Remote Control -->
+        <div class="phone-frame phone-frame--center">
+          <div class="phone-screen phone-screen--cream">
+            <div class="ps-status"><span>9:41</span><span>RTK ±2cm</span></div>
+            <div class="ps-header-center">
+              <span class="ps-back">←</span>
+              <strong>Tarla Verimi &amp; Kontrol</strong>
+              <span class="ps-back">•••</span>
+            </div>
+
+            <!-- Circular Efficiency Gauge (AquaCrop Signature) -->
+            <div class="ps-gauge-wrap">
+              <svg viewBox="0 0 140 140" class="ps-gauge-svg">
+                <circle cx="70" cy="70" r="56" fill="none" stroke="#e4e4da" stroke-width="7" stroke-dasharray="285 360" stroke-linecap="round" transform="rotate(135 70 70)" />
+                <circle cx="70" cy="70" r="56" fill="none" stroke="#657c44" stroke-width="7" stroke-dasharray="248 360" stroke-linecap="round" transform="rotate(135 70 70)" />
+              </svg>
+              <div class="ps-gauge-text">
+                <span>Otonom verim</span>
+                <strong class="ps-serif-num" id="appGaugeVal">94.2<small>%</small></strong>
+              </div>
+            </div>
+
+            <div class="ps-card">
+              <div class="ps-card__head">
+                <span class="ps-muted">Otonom görev sürekliliği</span>
+              </div>
+              <div class="ps-big-row">
+                <strong class="ps-serif-num">24 <small>/ 30 gün planda</small></strong>
+              </div>
+              <div class="ps-ticks" aria-hidden="true">
+                <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+                <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+                <span class="on"></span><span class="on"></span><span class="active"></span><span></span><span></span><span></span>
+              </div>
+              <div class="ps-bar-times"><span>1 Haz</span><strong>24 Haz</strong><span>30 Haz</span></div>
+            </div>
+
+            <!-- Olive-Green Insight Banner -->
+            <div class="ps-olive-card">
+              <strong>✦ Geçen sezona göre önde</strong>
+              <p id="appInsightText">
+                Sabit işçi programına kıyasla %58 daha az işçilik saatiyle tüm parsellerde zamanında çapa ve taşıma sağlandı.
+              </p>
+            </div>
+
+            <!-- Live Remote Mode Controls inside Center Phone -->
+            <div class="ps-remote-bar" id="remoteModeSwitcher">
+              <button type="button" class="ps-mode-btn is-active" data-rmode="0">M0 Kumanda</button>
+              <button type="button" class="ps-mode-btn" data-rmode="1">M1 Takip</button>
+              <button type="button" class="ps-mode-btn" data-rmode="2">M3 Otonom</button>
+              <button type="button" class="ps-stop-btn" id="appEstopBtn">DUR</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHONE 3: Top-Down Aerial Parcel Map ("Tarlalarım") -->
+        <div class="phone-frame phone-frame--side">
+          <div class="phone-screen phone-screen--map">
+            <!-- Realistic Top-Down Aerial Agricultural Parcels Map (SVG) -->
+            <svg viewBox="0 0 320 560" class="ps-parcel-svg" preserveAspectRatio="xMidYMid slice" aria-label="Tarla parselleri üstten uydu haritası">
+              <defs>
+                <pattern id="cropRowsA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,0.09)" stroke-width="2" />
+                </pattern>
+                <pattern id="cropRowsB" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-62)">
+                  <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(20,40,12,0.16)" stroke-width="2.5" />
+                </pattern>
+                <pattern id="cropRowsC" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+                  <line x1="0" y1="0" x2="0" y2="7" stroke="rgba(198,246,0,0.14)" stroke-width="1.6" />
+                </pattern>
+              </defs>
+
+              <!-- Base earth/farm roads -->
+              <rect width="320" height="560" fill="#4f5f37" />
+
+              <!-- Parcel 02 (Top-Left, Çilek) -->
+              <polygon class="parcel-poly" data-parcel="2" points="-10,95 142,158 95,278 -10,235" fill="#718949" />
+              <polygon points="-10,95 142,158 95,278 -10,235" fill="url(#cropRowsB)" pointer-events="none" />
+
+              <!-- Parcel 04 (Top-Right, Bağ) -->
+              <polygon class="parcel-poly" data-parcel="4" points="154,60 330,130 278,248 152,196" fill="#637b3f" />
+              <polygon points="154,60 330,130 278,248 152,196" fill="url(#cropRowsA)" pointer-events="none" />
+
+              <!-- Top filler parcel -->
+              <polygon points="10,-10 175,52 145,146 -10,82" fill="#5a7038" />
+              <polygon points="186,-10 335,48 330,118 160,48" fill="#6c8345" />
+
+              <!-- Parcel 01 (Center Active — VERDA X1 working with autonomous tracks!) -->
+              <polygon class="parcel-poly is-active" data-parcel="1" points="106,204 268,266 218,392 56,330" fill="#7d994e" stroke="#c6f600" stroke-width="2.8" />
+              <polygon points="106,204 268,266 218,392 56,330" fill="url(#cropRowsC)" pointer-events="none" />
+              <!-- Autonomous parallel RTK tracks inside Parcel 01 -->
+              <g stroke="#c6f600" stroke-width="1.4" stroke-opacity="0.85" fill="none">
+                <path d="M 116 220 L 76 322 M 136 228 L 96 330 M 156 236 L 116 338 M 176 244 L 136 346 M 196 252 L 156 354 M 216 260 L 176 362 M 236 268 L 196 370" />
+              </g>
+
+              <!-- Parcel 03 (Bottom-Left, Marul) -->
+              <polygon class="parcel-poly" data-parcel="3" points="-10,248 92,290 42,418 -10,398" fill="#62783d" />
+              <polygon points="-10,248 92,290 42,418 -10,398" fill="url(#cropRowsA)" pointer-events="none" />
+
+              <!-- Parcel 05 (Bottom-Right, Meyve Bahçesi) -->
+              <polygon class="parcel-poly" data-parcel="5" points="118,366 278,428 232,565 62,500" fill="#6b8443" />
+              <polygon points="118,366 278,428 232,565 62,500" fill="url(#cropRowsB)" pointer-events="none" />
+
+              <!-- Right edge filler parcel -->
+              <polygon points="280,270 335,292 335,435 232,396" fill="#596e37" />
+
+              <!-- Dirt farm access roads between parcels -->
+              <g stroke="#d5d1bc" stroke-opacity="0.45" stroke-width="3.5" fill="none">
+                <line x1="-10" y1="88" x2="335" y2="230" />
+                <line x1="150" y1="-10" x2="30" y2="565" />
+                <line x1="315" y1="120" x2="180" y2="565" />
+                <line x1="-10" y1="305" x2="335" y2="442" />
+              </g>
+            </svg>
+
+            <div class="ps-map-tint"></div>
+            <div class="ps-status ps-status--light"><span>9:41</span><span>4G · RTK</span></div>
+            <div class="ps-map-head">
+              <span class="ps-glass-btn">☰</span>
+              <strong>Tarlalarım</strong>
+              <span class="ps-glass-btn ps-glass-btn--white">+</span>
+            </div>
+
+            <!-- Interactive Parcel Pins aligned directly onto each parcel polygon -->
+            <button type="button" class="map-pin" data-parcel="2" style="left: 22%; top: 34%;">
+              <strong>Parsel 02</strong>
+              <span>3,2 ha · Çilek</span>
+              <i></i>
+            </button>
+            <button type="button" class="map-pin" data-parcel="4" style="left: 72%; top: 27%;">
+              <strong>Parsel 04</strong>
+              <span>2,6 ha · Bağ</span>
+              <i></i>
+            </button>
+            <button type="button" class="map-pin is-active" data-parcel="1" style="left: 52%; top: 53%;">
+              <strong>Parsel 01 · AKTİF</strong>
+              <span>4,8 ha · VERDA X1</span>
+              <i></i>
+            </button>
+            <button type="button" class="map-pin" data-parcel="3" style="left: 16%; top: 61%;">
+              <strong>Parsel 03</strong>
+              <span>1,9 ha · Marul</span>
+              <i></i>
+            </button>
+            <button type="button" class="map-pin" data-parcel="5" style="left: 58%; top: 79%;">
+              <strong>Parsel 05</strong>
+              <span>3,4 ha · Bahçe</span>
+              <i></i>
+            </button>
+
+            <div class="ps-tabbar ps-tabbar--glass">
+              <span>Ana Sayfa</span>
+              <span class="is-active">Tarlalar</span>
+              <span>Kumanda</span>
+              <span>Rapor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Mode Status Caption + Field Photo Strip -->
+      <div class="app-bottom-strip reveal">
+        <div class="abs-text">
+          <span class="pill-lime" id="rmcLatency">M0 · &lt; 50 ms Gecikme</span>
+          <h4 id="rmcTitle">Hassas Uzaktan Yönlendirme</h4>
+          <p id="rmcDesc">
+            Römorka yükleme, dar kapılardan geçiş veya modül takma-çıkarma sırasında mobil arayüzden veya yedekli 2,4 GHz kumandadan anlık kontrol.
+          </p>
+        </div>
+        <div class="abs-thumb">
+          <img src="assets/verda-mobile-control.jpg" alt="Tarlada elden mobil kontrol" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. INTERACTIVE 3D ARAZİ MODELİ & SOLIDWORKS CAD SHOWCASE -->
+  <section class="section section--soft" id="model-3d">
+    <div class="container">
+      <div class="section-head showcase-3d__head reveal">
+        <div>
+          <span class="kicker">ETKİLEŞİMLİ 3D MODEL · SOLIDWORKS &amp; FUSION 360 CAD</span>
+          <h2 class="display-title">ARAZİ KOŞULLARINDA 360° İNCELEYİN</h2>
+          <p class="section-lead">
+            MA-1 modüllerini açıp kapatın, teleskopik iz genişliğini canlı ayarlayın, süspansiyonu inceleyin veya SolidWorks / Fusion 360 uyumlu <code>.STEP</code> montajını indirin.
+          </p>
+        </div>
+        <div class="showcase-3d__actions">
+          <a href="3d/index.html" target="_blank" rel="noopener" class="btn btn--forest btn--sm">Tam Ekran 3D ↗</a>
+        </div>
+      </div>
+
+      <div class="showcase-3d__frame reveal">
+        <iframe
+          src="3d/index.html"
+          title="VERDA P1 Etkileşimli 3D Arazi Modeli ve MA-1 Modülleri"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7B. CONCRETE ROI CALCULATOR -->
+  <section class="section" id="mechanics">
+    <div class="container">
+      <div class="roi-single">
+        <div class="lab-card reveal" id="roi">
+          <span class="kicker">SOMUT FAYDA · GERİ ÖDEME HESAPLAYICI</span>
+          <h3 class="lab-title">KENDİ TARLANIZLA HESAPLAYIN</h3>
+          <p class="lab-desc">
+            İşletme ölçeğinizi ve tekrarlı iş yükünüzü girin; işçilik, mazot ve herbisit tasarrufunu anında görün.
+          </p>
+
+          <div class="roi-sliders">
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="areaRange">İşletme Büyüklüğü</label>
+                <strong id="areaVal">50 dekar</strong>
+              </div>
+              <input type="range" id="areaRange" min="10" max="300" step="10" value="50" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="daysRange">Sezonluk Tekrarlı İş Günü</label>
+                <strong id="daysVal">140 iş günü / yıl</strong>
+              </div>
+              <input type="range" id="daysRange" min="40" max="260" step="10" value="140" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="wageRange">Günlük İşçilik + Yakıt Maliyeti</label>
+                <strong id="wageVal">90 $ / gün</strong>
+              </div>
+              <input type="range" id="wageRange" min="40" max="250" step="10" value="90" />
+            </div>
+          </div>
+
+          <div class="roi-results">
+            <div class="roi-box roi-box--lime">
+              <span class="mono">TAHMİNİ YILLIK TASARRUF</span>
+              <strong id="roiAnnual">$13.500</strong>
+            </div>
+            <div class="roi-box">
+              <span class="mono">GERİ ÖDEME (HİBESİZ)</span>
+              <strong id="roiPayback">3,1 yıl</strong>
+            </div>
+            <div class="roi-box roi-box--forest">
+              <span class="mono">IPARD III (%60 HİBE İLE)</span>
+              <strong id="roiIpard">1,2 yıl</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FULL-BLEED FIELD CTA & PILOT APPLICATION (Bottom Banner) -->
+  <section class="cta-banner" id="pilot">
+    <img src="assets/hero-robot.jpg" alt="VERDA X1 tarlada" class="cta-banner__bg" />
+    <div class="cta-banner__overlay"></div>
+
+    <div class="container cta-banner__grid">
+      <div class="cta-banner__copy reveal">
+        <span class="pill-lime">FAZ 0 · PİLOT ÇİFTLİK PROGRAMI</span>
+        <h2 class="display-title display-title--white">TARLANIZDA GELECEĞİ<br />BİRLİKTE TEST EDELİM</h2>
+        <p>
+          Sebze, çilek, fidancılık, bağ-bahçe üreticisi, belediye veya MA-1 modül geliştiricisi misiniz?
+          Erken erişim listesine katılın, P1/P2 pilot sürecinde yer alın.
+        </p>
+        <div class="cta-milestones mono">
+          <span>2027 İLK YARI · P1 PROTOTİP</span>
+          <span>·</span>
+          <span>NİSAN 2028 · KÜRESEL LANSMAN</span>
+        </div>
+      </div>
+
+      <form class="pilot-glass-form reveal" id="pilotForm">
+        <h3>Pilot / Erken Kayıt</h3>
+        <div class="field">
+          <label for="userName">Ad Soyad / İşletme</label>
+          <input type="text" id="userName" placeholder="Örn. Ahmet Yılmaz · Yeşil Vadi Tarım" required />
+        </div>
+        <div class="field">
+          <label for="userEmail">E-posta</label>
+          <input type="email" id="userEmail" placeholder="ornek@isletme.com" required />
+        </div>
+        <div class="field">
+          <label for="userRole">Profiliniz</label>
+          <select id="userRole">
+            <option value="farmer">Pilot Çiftlik / Üretici</option>
+            <option value="municipality">Belediye / Park-Bahçe</option>
+            <option value="module">MA-1 Modül Üreticisi</option>
+            <option value="investor">Yatırımcı / Araştırma Kurumu</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--lime btn--full">Erken Listeye Katıl</button>
+        <p class="form-feedback" id="formFeedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="nav__brand">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-name">VERDA</span>
+        <span class="brand-code">X1</span>
+      </div>
+      <p class="footer__note">
+        Görseller üretim öncesi mühendislik tasarımı (v0.1) konsept görselleştirmeleridir.
+      </p>
+      <div class="mono">MA-1 AÇIK STANDART · 48 V LFP · ISO 730 KAT. 1</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
